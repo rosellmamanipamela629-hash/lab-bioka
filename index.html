@@ -267,56 +267,55 @@ footer {
     </a>
   </div>
 </article>
-    <!-- INFORME 11 -->
-<article class="card">
-  <div class="image">
-    <img src="fotos/portada11.jpg"
-         alt="Portada del Informe 11"
-         style="width:100%;height:180px;object-fit:cover;border-radius:12px;display:block;">
-  </div>
+    <!-- INFORMES 11 Y 12 -->
+<script>
+const tarjeta10 = document
+  .querySelector('a[href="practica10.html"]')
+  .closest("article");
 
-  <div class="detail">
-    <span class="unit">SEGUNDA UNIDAD · INFORME 11</span>
+const nuevosInformes = [
+  {
+    numero: 11,
+    imagen: "fotos/portada11.png",
+    titulo: "Práctica de laboratorio N.º 11",
+    descripcion:
+      "Hormonas de importancia médica: clasificación, mecanismos de acción y correlación clínica.",
+    enlace: "practica11.html"
+  },
+  {
+    numero: 12,
+    imagen: "fotos/portada12.png",
+    titulo: "Práctica de laboratorio N.º 12",
+    descripcion:
+      "Naturaleza bioquímica de las vitaminas C y E: solubilidad y cuantificación de ácido ascórbico en jugos de cítricos.",
+    enlace: "practica12.html"
+  }
+];
 
-    <h3>Práctica de laboratorio N.º 11</h3>
+nuevosInformes.forEach(informe => {
+  const tarjeta = tarjeta10.cloneNode(true);
 
-    <p>
-      Hormonas de importancia médica:
-      clasificación, mecanismos de acción
-      y correlación clínica.
-    </p>
+  tarjeta.removeAttribute("id");
 
-    <a class="btn" href="practica11.html">
-      Abrir informe →
-    </a>
-  </div>
-</article>
+  const imagen = tarjeta.querySelector("img");
+  imagen.src = informe.imagen;
+  imagen.alt = "Portada del Informe " + informe.numero;
 
+  tarjeta.querySelector("span").textContent =
+    "SEGUNDA UNIDAD · INFORME " + informe.numero;
 
-<!-- INFORME 12 -->
-<article class="card">
-  <div class="image">
-    <img src="fotos/portada12.jpg"
-         alt="Portada del Informe 12"
-         style="width:100%;height:180px;object-fit:cover;border-radius:12px;display:block;">
-  </div>
+  tarjeta.querySelector("h3").textContent =
+    informe.titulo;
 
-  <div class="detail">
-    <span class="unit">SEGUNDA UNIDAD · INFORME 12</span>
+  tarjeta.querySelector("p").textContent =
+    informe.descripcion;
 
-    <h3>Práctica de laboratorio N.º 12</h3>
+  tarjeta.querySelector("a").href =
+    informe.enlace;
 
-    <p>
-      Naturaleza bioquímica de las vitaminas C y E:
-      solubilidad y cuantificación de ácido ascórbico
-      en jugos de cítricos.
-    </p>
-
-    <a class="btn" href="practica12.html">
-      Abrir informe →
-    </a>
-  </div>
-</article>
+  tarjeta10.parentElement.appendChild(tarjeta);
+});
+</script>
 </main>
 
 <footer>
